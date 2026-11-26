@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { Metadata } from "next";
 import { Mail, MapPin, Clock, Send, Loader2, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,16 +13,6 @@ import { cn } from "@/lib/utils/helpers";
 
 interface PageProps {
   params: { locale: string };
-}
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const locale = params.locale as 'ar' | 'en';
-  return {
-    title: locale === 'ar' ? 'تواصل معنا - YouTube Connect' : 'Contact Us - YouTube Connect',
-    description: locale === 'ar'
-      ? 'تواصل مع فريق YouTube Connect للاستفسارات والاقتراحات والبلاغات.'
-      : 'Contact the YouTube Connect team for inquiries, suggestions, and reports.',
-  };
 }
 
 export default function ContactPage({ params }: PageProps) {
